@@ -1,0 +1,8 @@
+# Reinicio nocturno: Chrome acumula memoria con los días. Un reinicio en la
+# madrugada, cuando nadie escribe, la devuelve a cero.
+[Unit]
+Description=Reinicio nocturno del agente de WhatsApp
+
+[Service]
+Type=oneshot
+ExecStart=/bin/systemctl restart wa-agente

@@ -1,0 +1,20 @@
+# Agente de WhatsApp dentro de una pantalla virtual (Xvfb).
+[Unit]
+Description=Agente de WhatsApp (varias sesiones)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=wa
+WorkingDirectory=/home/wa/agente
+EnvironmentFile=/home/wa/agente.env
+ExecStart=/usr/bin/xvfb-run -a --server-args="-screen 0 1280x900x24" /usr/bin/node agente.js
+Restart=always
+RestartSec=15
+# Si el proceso crece sin control, systemd lo corta y lo vuelve a levantar.
+MemoryMax=10G
+StandardOutput=append:/home/wa/agente.log
+StandardError=append:/home/wa/agente.log
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,16 @@
+{
+  "name": "wa-agente",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "Mantiene varias sesiones de WhatsApp Web, guarda lo que entra y despacha la cola de salida.",
+  "main": "agente.js",
+  "scripts": {
+    "start": "node agente.js"
+  },
+  "dependencies": {
+    "firebase-admin": "^14.5.1",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.34.8"
+  }
+}

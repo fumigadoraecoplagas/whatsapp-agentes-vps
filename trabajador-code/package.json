@@ -1,0 +1,8 @@
+{
+  "name": "trabajador-code",
+  "private": true,
+  "main": "trabajador.js",
+  "dependencies": {
+    "firebase-admin": "^14.5.1"
+  }
+}

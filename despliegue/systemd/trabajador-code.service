@@ -1,0 +1,17 @@
+# Trabajador de encargos. Corre como root solo para poder lanzar Claude Code
+# como el usuario "code", que no puede leer /home/wa (sesiones ni credenciales).
+[Unit]
+Description=Trabajador de encargos con Claude Code
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/trabajador-code
+EnvironmentFile=/etc/trabajador-code.env
+ExecStart=/usr/bin/node trabajador.js
+Restart=always
+RestartSec=30
+StandardOutput=append:/var/log/trabajador-code.log
+StandardError=append:/var/log/trabajador-code.log
+
+[Install]
+WantedBy=multi-user.target

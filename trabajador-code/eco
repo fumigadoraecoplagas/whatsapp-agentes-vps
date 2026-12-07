@@ -1,0 +1,39 @@
+#!/usr/bin/env node
+// eco: lo único que Claude Code usa para hablar con el mundo.
+// No tiene credenciales: escribe una orden JSON en el buzón del encargo y el
+// trabajador (que sí las tiene) la despacha.
+//
+//   eco leer                                   muestra el pedido
+//   eco avisar "Voy por la mitad"              mensaje de avance al chat
+//   eco entregar "Aquí está" [archivo.png]     entrega final (texto y archivo opcional)
+//   eco proponer '{"coleccion":"citas","docId":"abc","campos":{"hora":"10:00"},"resumen":"Mover la cita de Ana a las 10"}'
+const fs = require('fs');
+const path = require('path');
+
+const buzon = process.env.ECO_BUZON;
+if (!buzon) { console.error('eco: falta ECO_BUZON (solo funciona dentro de un encargo)'); process.exit(1); }
+const [cmd, a, b] = process.argv.slice(2);
+
+function orden(o) {
+  const nombre = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.json`;
+  fs.writeFileSync(path.join(buzon, nombre), JSON.stringify(o));
+  console.log(`eco: ${o.tipo} en cola`);
+}
+
+switch (cmd) {
+  case 'leer':
+    process.stdout.write(fs.readFileSync(path.join(buzon, '..', 'pedido.md'), 'utf8'));
+    break;
+  case 'avisar':
+    orden({ tipo: 'avisar', texto: a });
+    break;
+  case 'entregar':
+    if (b && !fs.existsSync(b)) { console.error(`eco: no existe ${b}`); process.exit(1); }
+    orden({ tipo: 'entregar', texto: a || '', archivo: b ? path.relative(path.join(buzon, '..'), path.resolve(b)) : null });
+    break;
+  case 'proponer':
+    orden({ tipo: 'proponer', cambio: JSON.parse(a) });
+    break;
+  default:
+    console.log('uso: eco leer | avisar <texto> | entregar <texto> [archivo] | proponer <json>');
+}

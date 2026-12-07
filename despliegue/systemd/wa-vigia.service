@@ -1,0 +1,7 @@
+# Reinicia el agente si el latido lleva más de 10 minutos quieto.
+[Unit]
+Description=Vigía del agente de WhatsApp
+
+[Service]
+Type=oneshot
+ExecStart=/bin/sh -c 'f=/home/wa/agente/latido.txt; [ -f "$f" ] && [ $(( $(date +%%s) - $(stat -c %%Y "$f") )) -gt 600 ] && systemctl restart wa-agente || true'
